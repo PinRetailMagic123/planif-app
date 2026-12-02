@@ -143,6 +143,28 @@ textarea.inp{height:auto;min-height:96px;padding:8px 10px;resize:vertical;line-h
 .lesson:hover{transform:translateY(-1px)}
 .lh{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:7px 10px;border:0;background:var(--c);color:var(--cx);text-align:left;font-weight:750;font-size:13px}
 .lh .ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lh .lm{display:none;font-weight:600;opacity:.85;font-size:11px;margin-left:6px}
+.grid.fit .cell{min-height:0;height:100%;overflow:hidden}
+.grid.fit .note{min-height:0;overflow:hidden;padding:5px 8px}
+.grid.fit .lesson .meta{display:none}
+.grid.fit .lh{padding:4px 8px;font-size:12px}
+.grid.fit .lh .lm{display:inline}
+.grid.fit .tkchips{padding:4px 6px 0}
+.grid.fit .time{padding:2px;gap:0}
+.grid.fit .time .num{font-size:15px}
+.grid.fit .time.t-break .tr,.grid.fit .time.t-lunch .tr{display:none}
+.grid.fit .t-break .note,.grid.fit .t-lunch .note{padding:1px 8px}
+.grid.fit .t-break .note:empty::before,.grid.fit .t-lunch .note:empty::before{font-size:9.5px}
+.grid.fit .time .tr{font-size:10px;line-height:1.1}
+.grid.fit .cell .tag{top:4px}
+.grid.fit .cell.t-admin .note,.grid.fit .cell.t-other .note{padding-top:18px}
+.grid.fit .cell.more .note{-webkit-mask-image:linear-gradient(to bottom,#000 65%,transparent);mask-image:linear-gradient(to bottom,#000 65%,transparent)}
+.grid.fit .cell.more::after{content:"⋯";position:absolute;right:6px;bottom:1px;font-weight:900;font-size:14px;line-height:1.2;color:var(--accent);pointer-events:none}
+.grid.fit .cell:focus-within{height:auto;min-height:100%;max-height:72vh;overflow:auto;align-self:start;z-index:30;box-shadow:0 18px 44px rgba(0,0,0,.38),0 0 0 2px var(--accent);transform:none}
+.grid.fit .cell:focus-within .note{-webkit-mask-image:none;mask-image:none;overflow:visible;min-height:60px}
+.grid.fit .cell:focus-within .lh .lm{display:none}
+.grid.fit .cell:focus-within .meta{display:flex}
+.grid.fit .cell:focus-within::after{display:none}
 .lh .lt{font-size:11px;font-weight:650;opacity:.85;white-space:nowrap;font-variant-numeric:tabular-nums}
 .meta{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px 0}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -359,7 +381,7 @@ details.gen .inp{background:var(--surface)}
 <div id="app"></div>
 <script>
 'use strict';
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 
 /* ================= Stockage (natif ou navigateur) ================= */
 const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -570,6 +592,12 @@ Object.assign(I18N.en, {"shortcuts": "Keyboard shortcuts", "sizeUp": "Increase t
 Object.assign(I18N.it, {"shortcuts": "Scorciatoie da tastiera", "sizeUp": "Aumenta il testo", "sizeDown": "Riduci il testo", "saveNow": "Salva ora", "inNotes": "In una nota", "everywhere": "Ovunque"});
 Object.assign(I18N.es, {"shortcuts": "Atajos de teclado", "sizeUp": "Aumentar el texto", "sizeDown": "Reducir el texto", "saveNow": "Guardar ahora", "inNotes": "En una nota", "everywhere": "En todas partes"});
 Object.assign(I18N.pt, {"shortcuts": "Atalhos de teclado", "sizeUp": "Aumentar o texto", "sizeDown": "Diminuir o texto", "saveNow": "Guardar agora", "inNotes": "Numa nota", "everywhere": "Em qualquer lugar"});
+Object.assign(I18N.fr, {"dens_fit": "Ajuster à l'écran", "fitHint": "« Ajuster à l'écran » : toute la semaine est visible sans défiler. Touchez une case pour l'agrandir et voir tout son texte ; « ⋯ » signale un texte plus long."});
+Object.assign(I18N.de, {"dens_fit": "An Bildschirm anpassen", "fitHint": "„An Bildschirm anpassen“: Die ganze Woche ist ohne Scrollen sichtbar. Tippen Sie auf ein Feld, um es zu vergrößern und den ganzen Text zu sehen; „⋯“ zeigt längeren Text an."});
+Object.assign(I18N.en, {"dens_fit": "Fit to screen", "fitHint": "“Fit to screen”: the whole week is visible without scrolling. Tap a cell to enlarge it and see all its text; “⋯” marks longer text."});
+Object.assign(I18N.it, {"dens_fit": "Adatta allo schermo", "fitHint": "«Adatta allo schermo»: tutta la settimana è visibile senza scorrere. Tocca una casella per ingrandirla e vedere tutto il testo; «⋯» indica un testo più lungo."});
+Object.assign(I18N.es, {"dens_fit": "Ajustar a la pantalla", "fitHint": "«Ajustar a la pantalla»: toda la semana se ve sin desplazarse. Toca una casilla para ampliarla y ver todo su texto; «⋯» indica un texto más largo."});
+Object.assign(I18N.pt, {"dens_fit": "Ajustar ao ecrã", "fitHint": "«Ajustar ao ecrã»: toda a semana fica visível sem deslocar. Toque numa célula para a ampliar e ver todo o texto; «⋯» indica um texto mais longo."});
 let PROF = 'teacher';
 const PO = {"student": {"fr": {"title": "Mon horaire", "welcomeSub": "Vos cours, devoirs et examens, semaine après semaine.", "subject": "Matière", "newSubject": "Nouvelle matière", "class": "Enseignant·e", "tab_subjects": "Matières", "pickSubject": "Choisissez une matière.", "tplNames": ["Devoirs", "Révision"], "tplBodies": ["À faire :\nPour le :\nMatériel :", "Chapitres :\nExercices :\nQuestions à poser :"]}, "de": {"title": "Mein Stundenplan", "welcomeSub": "Deine Lektionen, Hausaufgaben und Prüfungen, Woche für Woche.", "subject": "Fach", "newSubject": "Neues Fach", "class": "Lehrperson", "tab_subjects": "Fächer", "pickSubject": "Wähle ein Fach.", "tplNames": ["Hausaufgaben", "Lernen"], "tplBodies": ["Zu erledigen:\nBis:\nMaterial:", "Kapitel:\nÜbungen:\nFragen:"]}, "en": {"title": "My timetable", "welcomeSub": "Your classes, homework and exams, week after week.", "subject": "Subject", "newSubject": "New subject", "class": "Teacher", "tab_subjects": "Subjects", "pickSubject": "Choose a subject.", "tplNames": ["Homework", "Revision"], "tplBodies": ["To do:\nDue:\nMaterials:", "Chapters:\nExercises:\nQuestions to ask:"]}, "it": {"title": "Il mio orario", "welcomeSub": "Lezioni, compiti e verifiche, settimana dopo settimana.", "subject": "Materia", "newSubject": "Nuova materia", "class": "Docente", "tab_subjects": "Materie", "pickSubject": "Scegli una materia.", "tplNames": ["Compiti", "Ripasso"], "tplBodies": ["Da fare:\nPer il:\nMateriale:", "Capitoli:\nEsercizi:\nDomande da fare:"]}, "es": {"title": "Mi horario", "welcomeSub": "Tus clases, deberes y exámenes, semana tras semana.", "subject": "Asignatura", "newSubject": "Nueva asignatura", "class": "Profesor/a", "tab_subjects": "Asignaturas", "pickSubject": "Elige una asignatura.", "tplNames": ["Deberes", "Repaso"], "tplBodies": ["Por hacer:\nPara el:\nMaterial:", "Temas:\nEjercicios:\nPreguntas:"]}, "pt": {"title": "O meu horário", "welcomeSub": "As tuas aulas, trabalhos e testes, semana após semana.", "subject": "Disciplina", "newSubject": "Nova disciplina", "class": "Professor(a)", "tab_subjects": "Disciplinas", "pickSubject": "Escolhe uma disciplina.", "tplNames": ["Trabalho de casa", "Estudo"], "tplBodies": ["A fazer:\nPara:\nMaterial:", "Capítulos:\nExercícios:\nDúvidas:"]}}, "coach": {"fr": {"title": "Planification des séances", "welcomeSub": "Vos séances et groupes, semaine après semaine.", "subject": "Activité", "newSubject": "Nouvelle activité", "class": "Groupe", "room": "Lieu", "tab_subjects": "Activités", "addLesson": "Ajouter une séance", "editLesson": "Modifier la séance", "addHere": "Ajouter une séance ici", "pickSubject": "Choisissez une activité.", "type_lesson": "Séance", "tab_year": "Saison", "stepYear": "Votre saison", "tplNames": ["Séance", "Suivi"], "tplBodies": ["Objectif :\nÉchauffement :\nPartie principale :\nRetour au calme :\nMatériel :", "Présents :\nPoints forts :\nÀ travailler :"], "subjects": ["Entraînement", "Cours collectif", "Cours privé", "Atelier", "Préparation", "Réunion"]}, "de": {"title": "Trainingsplanung", "welcomeSub": "Ihre Trainings und Gruppen, Woche für Woche.", "subject": "Aktivität", "newSubject": "Neue Aktivität", "class": "Gruppe", "room": "Ort", "tab_subjects": "Aktivitäten", "addLesson": "Training hinzufügen", "editLesson": "Training bearbeiten", "addHere": "Hier Training hinzufügen", "pickSubject": "Wählen Sie eine Aktivität.", "type_lesson": "Einheit", "tab_year": "Saison", "stepYear": "Ihre Saison", "tplNames": ["Training", "Auswertung"], "tplBodies": ["Ziel:\nAufwärmen:\nHauptteil:\nAusklang:\nMaterial:", "Anwesend:\nStärken:\nZu üben:"], "subjects": ["Training", "Gruppenkurs", "Einzelunterricht", "Workshop", "Vorbereitung", "Sitzung"]}, "en": {"title": "Session planner", "welcomeSub": "Your sessions and groups, week after week.", "subject": "Activity", "newSubject": "New activity", "class": "Group", "room": "Venue", "tab_subjects": "Activities", "addLesson": "Add a session", "editLesson": "Edit session", "addHere": "Add a session here", "pickSubject": "Choose an activity.", "type_lesson": "Session", "tab_year": "Season", "stepYear": "Your season", "tplNames": ["Session", "Review"], "tplBodies": ["Goal:\nWarm-up:\nMain part:\nCool-down:\nEquipment:", "Attendance:\nStrengths:\nTo work on:"], "subjects": ["Training", "Group class", "Private lesson", "Workshop", "Preparation", "Meeting"]}, "it": {"title": "Pianificazione delle sessioni", "welcomeSub": "Le tue sessioni e i tuoi gruppi, settimana dopo settimana.", "subject": "Attività", "newSubject": "Nuova attività", "class": "Gruppo", "room": "Luogo", "tab_subjects": "Attività", "addLesson": "Aggiungi una sessione", "editLesson": "Modifica la sessione", "addHere": "Aggiungi una sessione qui", "pickSubject": "Scegli un’attività.", "type_lesson": "Sessione", "tab_year": "Stagione", "stepYear": "La tua stagione", "tplNames": ["Sessione", "Valutazione"], "tplBodies": ["Obiettivo:\nRiscaldamento:\nParte principale:\nDefaticamento:\nMateriale:", "Presenti:\nPunti di forza:\nDa migliorare:"], "subjects": ["Allenamento", "Corso di gruppo", "Lezione privata", "Laboratorio", "Preparazione", "Riunione"]}, "es": {"title": "Planificación de sesiones", "welcomeSub": "Tus sesiones y grupos, semana tras semana.", "subject": "Actividad", "newSubject": "Nueva actividad", "class": "Grupo", "room": "Lugar", "tab_subjects": "Actividades", "addLesson": "Añadir una sesión", "editLesson": "Editar la sesión", "addHere": "Añadir una sesión aquí", "pickSubject": "Elige una actividad.", "type_lesson": "Sesión", "tab_year": "Temporada", "stepYear": "Tu temporada", "tplNames": ["Sesión", "Seguimiento"], "tplBodies": ["Objetivo:\nCalentamiento:\nParte principal:\nVuelta a la calma:\nMaterial:", "Asistentes:\nPuntos fuertes:\nA mejorar:"], "subjects": ["Entrenamiento", "Clase grupal", "Clase particular", "Taller", "Preparación", "Reunión"]}, "pt": {"title": "Planeamento de sessões", "welcomeSub": "As suas sessões e grupos, semana após semana.", "subject": "Atividade", "newSubject": "Nova atividade", "class": "Grupo", "room": "Local", "tab_subjects": "Atividades", "addLesson": "Adicionar uma sessão", "editLesson": "Editar a sessão", "addHere": "Adicionar uma sessão aqui", "pickSubject": "Escolha uma atividade.", "type_lesson": "Sessão", "tab_year": "Temporada", "stepYear": "A sua temporada", "tplNames": ["Sessão", "Acompanhamento"], "tplBodies": ["Objetivo:\nAquecimento:\nParte principal:\nRetorno à calma:\nMaterial:", "Presentes:\nPontos fortes:\nA melhorar:"], "subjects": ["Treino", "Aula de grupo", "Aula particular", "Workshop", "Preparação", "Reunião"]}}, "personal": {"fr": {"title": "Mon agenda de la semaine", "welcomeSub": "Votre semaine type, organisée simplement.", "subject": "Catégorie", "newSubject": "Nouvelle catégorie", "class": "Avec", "room": "Lieu", "tab_subjects": "Catégories", "addLesson": "Ajouter une activité", "editLesson": "Modifier l’activité", "addHere": "Ajouter une activité ici", "pickSubject": "Choisissez une catégorie.", "type_lesson": "Créneau", "tab_year": "Calendrier", "stepYear": "Votre calendrier", "tplNames": ["Réunion", "Journée"], "tplBodies": ["Ordre du jour :\nDécisions :\nÀ faire :", "Priorités :\nRendez-vous :\nNotes :"], "subjects": ["Travail", "Réunion", "Sport", "Famille", "Loisirs", "Rendez-vous"]}, "de": {"title": "Meine Woche", "welcomeSub": "Ihr Wochenablauf, einfach organisiert.", "subject": "Kategorie", "newSubject": "Neue Kategorie", "class": "Mit", "room": "Ort", "tab_subjects": "Kategorien", "addLesson": "Aktivität hinzufügen", "editLesson": "Aktivität bearbeiten", "addHere": "Hier Aktivität hinzufügen", "pickSubject": "Wählen Sie eine Kategorie.", "type_lesson": "Zeitfenster", "tab_year": "Kalender", "stepYear": "Ihr Kalender", "tplNames": ["Besprechung", "Tag"], "tplBodies": ["Traktanden:\nEntscheide:\nZu erledigen:", "Prioritäten:\nTermine:\nNotizen:"], "subjects": ["Arbeit", "Besprechung", "Sport", "Familie", "Freizeit", "Termin"]}, "en": {"title": "My weekly planner", "welcomeSub": "Your typical week, simply organised.", "subject": "Category", "newSubject": "New category", "class": "With", "room": "Place", "tab_subjects": "Categories", "addLesson": "Add an activity", "editLesson": "Edit activity", "addHere": "Add an activity here", "pickSubject": "Choose a category.", "type_lesson": "Slot", "tab_year": "Calendar", "stepYear": "Your calendar", "tplNames": ["Meeting", "Day"], "tplBodies": ["Agenda:\nDecisions:\nTo do:", "Priorities:\nAppointments:\nNotes:"], "subjects": ["Work", "Meeting", "Sport", "Family", "Leisure", "Appointment"]}, "it": {"title": "La mia settimana", "welcomeSub": "La tua settimana tipo, organizzata in modo semplice.", "subject": "Categoria", "newSubject": "Nuova categoria", "class": "Con", "room": "Luogo", "tab_subjects": "Categorie", "addLesson": "Aggiungi un’attività", "editLesson": "Modifica l’attività", "addHere": "Aggiungi un’attività qui", "pickSubject": "Scegli una categoria.", "type_lesson": "Fascia", "tab_year": "Calendario", "stepYear": "Il tuo calendario", "tplNames": ["Riunione", "Giornata"], "tplBodies": ["Ordine del giorno:\nDecisioni:\nDa fare:", "Priorità:\nAppuntamenti:\nNote:"], "subjects": ["Lavoro", "Riunione", "Sport", "Famiglia", "Tempo libero", "Appuntamento"]}, "es": {"title": "Mi semana", "welcomeSub": "Tu semana tipo, organizada de forma sencilla.", "subject": "Categoría", "newSubject": "Nueva categoría", "class": "Con", "room": "Lugar", "tab_subjects": "Categorías", "addLesson": "Añadir una actividad", "editLesson": "Editar la actividad", "addHere": "Añadir una actividad aquí", "pickSubject": "Elige una categoría.", "type_lesson": "Franja", "tab_year": "Calendario", "stepYear": "Tu calendario", "tplNames": ["Reunión", "Día"], "tplBodies": ["Orden del día:\nDecisiones:\nPor hacer:", "Prioridades:\nCitas:\nNotas:"], "subjects": ["Trabajo", "Reunión", "Deporte", "Familia", "Ocio", "Cita"]}, "pt": {"title": "A minha semana", "welcomeSub": "A sua semana tipo, organizada de forma simples.", "subject": "Categoria", "newSubject": "Nova categoria", "class": "Com", "room": "Local", "tab_subjects": "Categorias", "addLesson": "Adicionar uma atividade", "editLesson": "Editar a atividade", "addHere": "Adicionar uma atividade aqui", "pickSubject": "Escolha uma categoria.", "type_lesson": "Horário", "tab_year": "Calendário", "stepYear": "O seu calendário", "tplNames": ["Reunião", "Dia"], "tplBodies": ["Ordem de trabalhos:\nDecisões:\nA fazer:", "Prioridades:\nCompromissos:\nNotas:"], "subjects": ["Trabalho", "Reunião", "Desporto", "Família", "Lazer", "Compromisso"]}}};
 function tvFor(k, lang, prof) { const po = prof && prof !== 'teacher' && PO[prof] ? (PO[prof][lang] || PO[prof].en) : null; if (po && po[k] !== undefined) return po[k]; const d = I18N[lang] || I18N.en; return d[k] !== undefined ? d[k] : (I18N.en[k] !== undefined ? I18N.en[k] : k); }
@@ -778,7 +806,7 @@ function applyTheme(id) {
   if (NP.StatusBar) { try { NP.StatusBar.setStyle({ style: th.dark ? 'DARK' : 'LIGHT' }).catch(() => {}); NP.StatusBar.setBackgroundColor({ color: th.v.bg }).catch(() => {}); } catch {} }
 }
 function applyFont() { const r = document.documentElement; r.style.setProperty('--nf', fontStack(cfg.font.family)); r.style.setProperty('--ns', cfg.font.size + 'px');
-  const dn = { compact: [44, 26], normal: [66, 34], large: [100, 40] }[cfg.density || 'normal'] || [66, 34]; r.style.setProperty('--cellmin', dn[0] + 'px'); r.style.setProperty('--breakmin', dn[1] + 'px'); }
+  const dn = { fit: [44, 26], compact: [44, 26], normal: [66, 34], large: [100, 40] }[cfg.density || 'fit'] || [44, 26]; r.style.setProperty('--cellmin', dn[0] + 'px'); r.style.setProperty('--breakmin', dn[1] + 'px'); }
 
 /* ================= Semaines & calendrier ================= */
 const ui = { monday: null, day: 1, view: 'week', anim: '', backupDays: null };
@@ -1141,6 +1169,7 @@ function renderBody() {
   if (ui.view === 'day') { if (!days.includes(ui.day)) ui.day = days[0]; main.append(renderDayTabs(days), renderGrid([ui.day])); }
   else main.append(renderGrid(days));
   ui.anim = ''; markNow();
+  if (ui.view === 'week' && (cfg.density || 'fit') === 'fit') fitGrid();
 }
 function renderDayTabs(days) {
   const td = todayISO();
@@ -1221,7 +1250,7 @@ function lessonCell(L, dow, slots, ri, span, col, R0) {
   const sub = cfg.subjects.find(s => s.id === L.subjectId) || { name: '?', color: '#888888' };
   const s0 = slots[ri], s1 = slots[ri + span - 1];
   return h('div', { class: 'cell lesson', style: { gridRow: `${ri + R0} / span ${span}`, gridColumn: col, '--c': sub.color, '--ct': sub.color + '22', '--cx': textOn(sub.color) }, 'data-day': String(dow), 'data-from': String(toMin(s0.start)), 'data-to': String(toMin(s1.end)) },
-    h('button', { class: 'lh', title: t('editLesson'), onclick: e => lessonMenu(e.currentTarget, L, dow) }, h('span', { class: 'ln' }, sub.name), h('span', { class: 'lt' }, fmtTime(s0.start) + '–' + fmtTime(s1.end))),
+    h('button', { class: 'lh', title: t('editLesson'), onclick: e => lessonMenu(e.currentTarget, L, dow) }, h('span', { class: 'ln' }, sub.name, (L.cls || L.room) ? h('span', { class: 'lm' }, [L.cls, L.room].filter(Boolean).join(' · ')) : null), h('span', { class: 'lt' }, fmtTime(s0.start) + '–' + fmtTime(s1.end))),
     taskChips(L, addDays(ui.monday, dow - 1)),
     (L.cls || L.room) ? h('div', { class: 'meta' }, L.cls ? h('span', { class: 'chip' }, icon('users', 12), L.cls) : null, L.room ? h('span', { class: 'chip' }, icon('pin', 12), L.room) : null) : null,
     noteEl(dow + '|' + L.from, t('notes')));
@@ -1233,6 +1262,26 @@ function markNow() {
   document.querySelectorAll(`.cell[data-day="${d}"]`).forEach(c => { if (+c.dataset.from <= m && m < +c.dataset.to) c.classList.add('now'); });
 }
 setInterval(markNow, 60000);
+function fitGrid() {
+  const grid = document.querySelector('#main .grid'); if (!grid) return;
+  grid.classList.add('fit'); grid.style.gridTemplateRows = ''; grid.style.rowGap = '4px';
+  const times = [...grid.querySelectorAll(':scope > .time')]; if (!times.length) return;
+  const head = grid.querySelector(':scope > .dayhead'), headH = head ? head.offsetHeight : 0, gap = 4;
+  const top = grid.getBoundingClientRect().top + window.scrollY;
+  const kinds = times.map(x => x.classList.contains('t-break') || x.classList.contains('t-lunch') ? 'b' : 'l');
+  const nL = kinds.filter(k => k === 'l').length || 1, nB = kinds.length - nL;
+  const main = document.getElementById('main'), pb = main ? parseFloat(getComputedStyle(main).paddingBottom) || 0 : 0, wrapPad = 10;
+  const avail = window.innerHeight - top - pb - wrapPad - headH - gap * kinds.length;
+  const hL = Math.max(34, Math.min(160, Math.floor(avail / (nL + 0.4 * nB)))), hB = Math.max(16, Math.round(hL * 0.4));
+  grid.style.gridTemplateRows = (headH ? headH + 'px ' : '') + kinds.map(k => (k === 'l' ? hL : hB) + 'px').join(' ');
+  markOverflow();
+}
+function markOverflow() {
+  document.querySelectorAll('#main .grid.fit .cell').forEach(c => { const n = c.querySelector('.note'); c.classList.toggle('more', !!n && !!n.textContent.trim() && n.scrollHeight > n.clientHeight + 2); });
+}
+let fitT = null;
+window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => { if (cfg && ui.view === 'week' && (cfg.density || 'fit') === 'fit' && document.querySelector('#main .grid')) fitGrid(); }, 150); });
+document.addEventListener('focusout', e => { if (e.target && e.target.classList && e.target.classList.contains('note')) setTimeout(markOverflow, 30); });
 
 /* ================= Formulaires ================= */
 const field = (label, control) => h('div', { class: 'field' }, h('span', null, label), control);
@@ -1326,9 +1375,9 @@ function openSettings(tab) {
         draft.rotation.on ? h('div', { class: 'row' }, h('span', { class: 'hint', style: { margin: 0 } }, t('firstWeek')), h('div', { class: 'seg' }, ['A', 'B'].map(v => h('button', { class: 'seg-b' + (draft.rotation.first === v ? ' on' : ''), onclick: () => { draft.rotation.first = v; refresh(); } }, v)))) : null),
         h('p', { class: 'hint' }, t('rotationHint'))]),
       section(t('display'), [h('div', { class: 'row', style: { flexWrap: 'wrap' } },
-        h('span', { class: 'hint', style: { margin: 0 } }, t('density')), h('div', { class: 'seg' }, ['compact', 'normal', 'large'].map(v => h('button', { class: 'seg-b' + ((draft.density || 'normal') === v ? ' on' : ''), onclick: () => { draft.density = v; refresh(); } }, t('dens_' + v))))),
+        h('span', { class: 'hint', style: { margin: 0 } }, t('density')), h('div', { class: 'seg' }, ['fit', 'compact', 'normal', 'large'].map(v => h('button', { class: 'seg-b' + ((draft.density || 'fit') === v ? ' on' : ''), onclick: () => { draft.density = v; refresh(); } }, t('dens_' + v))))),
         h('div', { class: 'row', style: { marginTop: '10px', flexWrap: 'wrap' } }, h('span', { class: 'hint', style: { margin: 0 } }, t('hideEmpty')), h('div', { class: 'seg' }, [[false, t('off')], [true, t('on')]].map(([v, l]) => h('button', { class: 'seg-b' + (!!draft.hideEmpty === v ? ' on' : ''), onclick: () => { draft.hideEmpty = v; refresh(); } }, l)))),
-        h('p', { class: 'hint' }, t('hideEmptyHint'))]),
+        h('p', { class: 'hint' }, t('fitHint') + ' ' + t('hideEmptyHint'))]),
       section(t('noteFont'), h('div', { class: 'row' },
         select(FONTS.map(f => [f.id, f.label || t('fontDefault')]), draft.font.family, v => draft.font.family = v),
         select(SIZES.map(s => [s, s + ' px']), draft.font.size, v => draft.font.size = +v)))),
